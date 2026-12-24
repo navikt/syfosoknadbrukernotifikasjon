@@ -29,7 +29,7 @@ repositories {
 
 val testContainersVersion = "2.0.5"
 val logstashLogbackEncoderVersion = "9.0"
-val kotestVersion = "6.2.7"
+val kotestVersion = "6.3.0"
 val varselKotlinBuilderVersion = "1.1.0"
 val sykepengesoknadKafkaVersion = "2026.12.02-12.38-6abf18c9"
 
