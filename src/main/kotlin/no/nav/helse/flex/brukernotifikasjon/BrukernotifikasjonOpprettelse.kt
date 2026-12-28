@@ -61,14 +61,27 @@ private fun Brukernotifikasjon.opprettBrukernotifikasjonTekst(): String =
         Soknadstype.BEHANDLINGSDAGER,
         Soknadstype.FRISKMELDT_TIL_ARBEIDSFORMIDLING,
         Soknadstype.FISKERE,
-        -> "Du har en søknad om sykepenger du må fylle ut"
+        -> {
+            "Du har en søknad om sykepenger du må fylle ut"
+        }
 
-        Soknadstype.REISETILSKUDD -> "Du har en søknad om reisetilskudd du må fylle ut"
-        Soknadstype.GRADERT_REISETILSKUDD -> "Du har en søknad om sykepenger med reisetilskudd du må fylle ut"
-        Soknadstype.OPPHOLD_UTLAND -> "Du har en søknad om å beholde sykepengene for reise utenfor EU/EØS du må fylle ut"
-        else -> throw IllegalArgumentException(
-            "Søknad ${this.soknadsid} er av type ${this.soknadstype} og skal ikke ha brukernotifikasjon oppgave",
-        )
+        Soknadstype.REISETILSKUDD -> {
+            "Du har en søknad om reisetilskudd du må fylle ut"
+        }
+
+        Soknadstype.GRADERT_REISETILSKUDD -> {
+            "Du har en søknad om sykepenger med reisetilskudd du må fylle ut"
+        }
+
+        Soknadstype.OPPHOLD_UTLAND -> {
+            "Du har en søknad om å beholde sykepengene for reise utenfor EU/EØS du må fylle ut"
+        }
+
+        else -> {
+            throw IllegalArgumentException(
+                "Søknad ${this.soknadsid} er av type ${this.soknadstype} og skal ikke ha brukernotifikasjon oppgave",
+            )
+        }
     }
 
 fun Brukernotifikasjon.tilOpprettVarsel(sykepengesoknadFrontend: String): String {

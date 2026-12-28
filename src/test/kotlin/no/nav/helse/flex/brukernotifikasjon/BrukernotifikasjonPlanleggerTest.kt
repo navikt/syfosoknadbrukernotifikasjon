@@ -1,5 +1,6 @@
 package no.nav.helse.flex.brukernotifikasjon
 
+import io.kotest.matchers.date.shouldBeAfter
 import io.kotest.matchers.shouldBe
 import no.nav.helse.flex.util.osloZone
 import org.junit.jupiter.api.Test
@@ -15,7 +16,7 @@ class BrukernotifikasjonPlanleggerTest {
         utsendelsestidspunkt.year shouldBe mandagKl4.year
         utsendelsestidspunkt.month shouldBe mandagKl4.month
         utsendelsestidspunkt.dayOfWeek shouldBe DayOfWeek.MONDAY
-        utsendelsestidspunkt > mandagKl4
+        utsendelsestidspunkt shouldBeAfter mandagKl4
     }
 
     @Test
@@ -26,7 +27,7 @@ class BrukernotifikasjonPlanleggerTest {
         utsendelsestidspunkt.year shouldBe tirsdagKl9.year
         utsendelsestidspunkt.month shouldBe tirsdagKl9.month
         utsendelsestidspunkt.dayOfWeek shouldBe DayOfWeek.WEDNESDAY
-        utsendelsestidspunkt > tirsdagKl9
+        utsendelsestidspunkt shouldBeAfter tirsdagKl9
     }
 
     @Test
@@ -37,7 +38,7 @@ class BrukernotifikasjonPlanleggerTest {
         utsendelsestidspunkt.year shouldBe fredagKl5.year
         utsendelsestidspunkt.month shouldBe fredagKl5.month
         utsendelsestidspunkt.dayOfWeek shouldBe DayOfWeek.FRIDAY
-        utsendelsestidspunkt > fredagKl5
+        utsendelsestidspunkt shouldBeAfter fredagKl5
     }
 
     @Test
@@ -48,7 +49,7 @@ class BrukernotifikasjonPlanleggerTest {
         utsendelsestidspunkt.year shouldBe fredagKl10.year
         utsendelsestidspunkt.month shouldBe fredagKl10.month
         utsendelsestidspunkt.dayOfWeek shouldBe DayOfWeek.MONDAY
-        utsendelsestidspunkt > fredagKl10
+        utsendelsestidspunkt shouldBeAfter fredagKl10
     }
 
     @Test
@@ -59,7 +60,7 @@ class BrukernotifikasjonPlanleggerTest {
         utsendelsestidspunkt.year shouldBe lørdagKl11.year
         utsendelsestidspunkt.month shouldBe lørdagKl11.month
         utsendelsestidspunkt.dayOfWeek shouldBe DayOfWeek.MONDAY
-        utsendelsestidspunkt > lørdagKl11
+        utsendelsestidspunkt shouldBeAfter lørdagKl11
     }
 
     @Test
@@ -70,6 +71,6 @@ class BrukernotifikasjonPlanleggerTest {
         utsendelsestidspunkt.year shouldBe søndagKl12.year
         utsendelsestidspunkt.month shouldBe søndagKl12.month
         utsendelsestidspunkt.dayOfWeek shouldBe DayOfWeek.MONDAY
-        utsendelsestidspunkt > søndagKl12
+        utsendelsestidspunkt shouldBeAfter søndagKl12
     }
 }
