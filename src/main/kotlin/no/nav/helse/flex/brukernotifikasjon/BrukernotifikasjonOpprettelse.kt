@@ -106,13 +106,10 @@ fun Brukernotifikasjon.tilOpprettVarsel(sykepengesoknadFrontend: String): String
             )
         aktivFremTil = null
         link = soknadLenke
-        eksternVarsling =
-            if (brukernotifikasjon.eksterntVarsel) {
-                EksternVarslingBestilling(
-                    prefererteKanaler = listOf(EksternKanal.SMS),
-                )
-            } else {
-                null
+        if (brukernotifikasjon.eksterntVarsel) {
+            eksternVarsling {
+                preferertKanal = EksternKanal.SMS
             }
+        }
     }
 }

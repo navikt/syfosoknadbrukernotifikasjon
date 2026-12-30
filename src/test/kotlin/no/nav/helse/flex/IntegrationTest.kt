@@ -13,8 +13,9 @@ import no.nav.helse.flex.sykepengesoknad.kafka.SoknadstypeDTO
 import no.nav.helse.flex.sykepengesoknad.kafka.SykepengesoknadDTO
 import no.nav.helse.flex.util.osloZone
 import no.nav.tms.varsel.action.EksternKanal
+import no.nav.tms.varsel.action.InaktiverVarsel
+import no.nav.tms.varsel.action.OpprettVarsel
 import no.nav.tms.varsel.action.Sensitivitet
-import no.nav.tms.varsel.builder.VarselActionBuilder
 import org.apache.kafka.clients.producer.KafkaProducer
 import org.apache.kafka.clients.producer.ProducerRecord
 import org.awaitility.Awaitility.await
@@ -102,9 +103,9 @@ class IntegrationTest : FellesTestOppsett() {
         oppgave.eksternVarsling.shouldNotBeNull()
         oppgave.eksternVarsling!!.prefererteKanaler shouldBe listOf(EksternKanal.SMS)
         oppgave.eksternVarsling!!.smsVarslingstekst.shouldBeNull()
-        oppgave.produsent!!.namespace shouldBe "flex"
-        oppgave.produsent!!.cluster shouldBe "test-gcp"
-        oppgave.produsent!!.appnavn shouldBe "syfosoknadbrukernotifikasjon"
+        oppgave.produsent.namespace shouldBe "flex"
+        oppgave.produsent.cluster shouldBe "test-gcp"
+        oppgave.produsent.appnavn shouldBe "syfosoknadbrukernotifikasjon"
 
         val brukernotifikasjonDb = brukernotifikasjonRepository.findByIdOrNull(id)!!
         brukernotifikasjonDb.grupperingsid shouldBe sykmeldingId
@@ -213,9 +214,9 @@ class IntegrationTest : FellesTestOppsett() {
 
         doneNokkel shouldBe id
         done.varselId shouldBe id
-        done.produsent!!.appnavn shouldBe "syfosoknadbrukernotifikasjon"
-        done.produsent!!.cluster shouldBe "test-gcp"
-        done.produsent!!.namespace shouldBe "flex"
+        done.produsent.appnavn shouldBe "syfosoknadbrukernotifikasjon"
+        done.produsent.cluster shouldBe "test-gcp"
+        done.produsent.namespace shouldBe "flex"
     }
 
     @Test
@@ -291,9 +292,9 @@ class IntegrationTest : FellesTestOppsett() {
 
         doneNokkel shouldBe id
         done.varselId shouldBe id
-        done.produsent!!.appnavn shouldBe "syfosoknadbrukernotifikasjon"
-        done.produsent!!.cluster shouldBe "test-gcp"
-        done.produsent!!.namespace shouldBe "flex"
+        done.produsent.appnavn shouldBe "syfosoknadbrukernotifikasjon"
+        done.produsent.cluster shouldBe "test-gcp"
+        done.produsent.namespace shouldBe "flex"
     }
 
     @Test
@@ -345,9 +346,9 @@ class IntegrationTest : FellesTestOppsett() {
         }
     }
 
-    fun String.tilOpprettVarselInstance(): VarselActionBuilder.OpprettVarselInstance = objectMapper.readValue(this)
+    fun String.tilOpprettVarselInstance(): OpprettVarsel = objectMapper.readValue(this)
 
-    fun String.tilInaktiverVarselInstance(): VarselActionBuilder.InaktiverVarselInstance = objectMapper.readValue(this)
+    fun String.tilInaktiverVarselInstance(): InaktiverVarsel = objectMapper.readValue(this)
 
     @Test
     fun `NY og SENDT OPPHOLD_UTLAND mottas fra kafka topic og dittnav oppgave og done melding sendes ut`() {
@@ -423,9 +424,9 @@ class IntegrationTest : FellesTestOppsett() {
 
         doneNokkel shouldBe id
         done.varselId shouldBe id
-        done.produsent!!.appnavn shouldBe "syfosoknadbrukernotifikasjon"
-        done.produsent!!.cluster shouldBe "test-gcp"
-        done.produsent!!.namespace shouldBe "flex"
+        done.produsent.appnavn shouldBe "syfosoknadbrukernotifikasjon"
+        done.produsent.cluster shouldBe "test-gcp"
+        done.produsent.namespace shouldBe "flex"
     }
 
     @Test
@@ -501,8 +502,8 @@ class IntegrationTest : FellesTestOppsett() {
 
         doneNokkel shouldBe id
         done.varselId shouldBe id
-        done.produsent!!.appnavn shouldBe "syfosoknadbrukernotifikasjon"
-        done.produsent!!.cluster shouldBe "test-gcp"
-        done.produsent!!.namespace shouldBe "flex"
+        done.produsent.appnavn shouldBe "syfosoknadbrukernotifikasjon"
+        done.produsent.cluster shouldBe "test-gcp"
+        done.produsent.namespace shouldBe "flex"
     }
 }
